@@ -1,0 +1,4 @@
+CREATE DATABASE IF NOT EXISTS voltgrid_users;
+CREATE DATABASE IF NOT EXISTS voltgrid_stations;
+CREATE DATABASE IF NOT EXISTS voltgrid_sessions;
+CREATE DATABASE IF NOT EXISTS voltgrid_billing;

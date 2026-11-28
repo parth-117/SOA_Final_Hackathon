@@ -1,0 +1,7 @@
+﻿node_modules/
+dist/
+target/
+*.jar
+*.log
+.env
+.DS_Store

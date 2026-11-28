@@ -1,0 +1,65 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins: "*"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - PATCH
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+      routes:
+        - id: user-service-auth
+          uri: lb://user-service
+          predicates:
+            - Path=/api/auth/**
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/users/**
+        - id: station-service
+          uri: lb://station-service
+          predicates:
+            - Path=/api/stations/**
+        - id: session-service
+          uri: lb://session-service
+          predicates:
+            - Path=/api/sessions/**
+        - id: billing-service
+          uri: lb://billing-service
+          predicates:
+            - Path=/api/billings/**
+
+eureka:
+  client:
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+    ip-address: ${EUREKA_INSTANCE_IP:127.0.0.1}
+    lease-renewal-interval-in-seconds: 10
+
+voltgrid:
+  jwt:
+    secret: ${JWT_SECRET:Vm9sdEdyaWRJbmZyYXN0cnVjdHVyZVN1cGVyU2VjcmV0S2V5MjAyNlByb2R1Y3Rpb25SYWRpb0dyaWQ=}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,gateway

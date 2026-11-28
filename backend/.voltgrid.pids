@@ -1,0 +1,6 @@
+eureka-server:19368
+user-service:32788
+station-service:33080
+session-service:3868
+billing-service:9108
+api-gateway:31136

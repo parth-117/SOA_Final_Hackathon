@@ -1,0 +1,38 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: session-service
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5433}/voltgrid_sessions
+    username: ${DB_USER:postgres}
+    password: ${DB_PASSWORD:postgres}
+    driver-class-name: org.postgresql.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+eureka:
+  client:
+    registry-fetch-interval-seconds: 5
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+  instance:
+    prefer-ip-address: true
+    ip-address: ${EUREKA_INSTANCE_IP:127.0.0.1}
+    lease-renewal-interval-in-seconds: 10
+
+voltgrid:
+  jwt:
+    secret: ${JWT_SECRET:Vm9sdEdyaWRJbmZyYXN0cnVjdHVyZVN1cGVyU2VjcmV0S2V5MjAyNlByb2R1Y3Rpb25SYWRpb0dyaWQ=}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
